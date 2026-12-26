@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useDebouncedCallback } from "use-debounce";
 import css from "./App.module.css";
 
@@ -15,8 +15,6 @@ export default function App() {
   const [page, setPage] = useState<number>(0); // 0-based
   const [search, setSearch] = useState<string>("");
   const [isOpen, setIsOpen] = useState<boolean>(false);
-
-  const queryClient = useQueryClient();
 
   const debouncedSearch = useDebouncedCallback((value: string) => {
     setSearch(value);
@@ -59,13 +57,7 @@ export default function App() {
 
       {isOpen && (
         <Modal onClose={() => setIsOpen(false)}>
-          <NoteForm
-            onSuccess={() => {
-              queryClient.invalidateQueries({ queryKey: ["notes"] });
-              setIsOpen(false);
-            }}
-            onCancel={() => setIsOpen(false)}
-          />
+          <NoteForm onCancel={() => setIsOpen(false)} />
         </Modal>
       )}
     </div>
